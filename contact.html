@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Hunar Sakhi</title>
+  <meta name="description" content="Contact the Hunar Sakhi team regarding our AICW Fellowship prototype, SHG collaborations, or feedback." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand" aria-label="Hunar Sakhi Home">
+        <span class="brand-mark" aria-hidden="true">HS</span>
+        <span>Hunar Sakhi</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span>Menu</span>
+      </button>
+
+      <nav aria-label="Primary">
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Contact Us</span>
+        <h1>Get in touch with Hunar Sakhi.</h1>
+        <p>
+          Hunar Sakhi is a prototype in development, built for the AICW Fellowship. Reach out if you are an SHG coordinator, NGO, or partner interested in collaborating or sharing feedback.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <div>
+          <span class="eyebrow">Reach Out</span>
+          <h2 class="section-title">Project Contact</h2>
+          <p>
+            Send us an email or use the contact form to connect with our team.
+          </p>
+
+          <ul class="contact-info-list">
+            <li class="contact-info-item">
+              <strong>Email</strong>
+              <span><a href="mailto:hello@hunarsakhi.org">hello@hunarsakhi.org</a></span>
+            </li>
+            <li class="contact-info-item">
+              <strong>Project Status</strong>
+              <span>Prototype in development &mdash; built for the AICW Fellowship</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-form-card">
+          <h2>Send a Message</h2>
+          <p>Fields marked with * are required.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-control"
+                placeholder="e.g., Ananya Sharma"
+                required
+              />
+              <span class="field-error" id="name-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="e.g., ananya@example.com"
+                required
+              />
+              <span class="field-error" id="email-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic" class="form-control">
+                <option value="SHG / NGO Collaboration">SHG / NGO Collaboration</option>
+                <option value="AICW Fellowship Prototype">AICW Fellowship Prototype</option>
+                <option value="Feedback & Suggestions">Feedback &amp; Suggestions</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                class="form-control"
+                placeholder="Tell us a little about how you'd like to connect..."
+                required
+              ></textarea>
+              <span class="field-error" id="message-error" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Hunar Sakhi</div>
+          <p class="footer-note">A voice-first, WhatsApp-based AI assistant prototype helping women artisans create professional product listings. Built for the AICW Fellowship.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Hunar Sakhi.</span>
+        <span>AICW Fellowship Prototype</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
