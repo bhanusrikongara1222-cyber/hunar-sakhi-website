@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact — Hunar Sakhi</title>
+  <title>Contact - Hunar Sakhi</title>
   <meta name="description" content="Contact the Hunar Sakhi team regarding our AICW Fellowship prototype, SHG collaborations, or feedback." />
+  <meta name="theme-color" content="#FAF6F0" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Contact - Hunar Sakhi" />
+  <meta property="og:description" content="Get in touch with the Hunar Sakhi team about our AICW Fellowship prototype and partnerships with SHGs and NGOs." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -20,7 +27,7 @@
         type="button"
         aria-expanded="false"
         aria-controls="primary-nav"
-        aria-label="Toggle navigation menu"
+        aria-label="Open navigation menu"
       >
         <span>Menu</span>
       </button>
@@ -28,6 +35,7 @@
       <nav aria-label="Primary">
         <ul id="primary-nav" class="nav-links">
           <li><a href="index.html">Home</a></li>
+          <li><a href="try.html">Try the Demo</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
         </ul>
@@ -52,24 +60,24 @@
           <span class="eyebrow">Reach Out</span>
           <h2 class="section-title">Project Contact</h2>
           <p>
-            Send us an email or use the contact form to connect with our team.
+            Send us an email directly or fill out the form below to open your email app with your message pre-filled.
           </p>
 
           <ul class="contact-info-list">
             <li class="contact-info-item">
               <strong>Email</strong>
-              <span><a href="mailto:hello@hunarsakhi.org">hello@hunarsakhi.org</a></span>
+              <span><a href="mailto:bhanusrikongara1222@gmail.com">bhanusrikongara1222@gmail.com</a></span>
             </li>
             <li class="contact-info-item">
               <strong>Project Status</strong>
-              <span>Prototype in development &mdash; built for the AICW Fellowship</span>
+              <span>Prototype in development, built for the AICW Fellowship</span>
             </li>
           </ul>
         </div>
 
         <div class="contact-form-card">
           <h2>Send a Message</h2>
-          <p>Fields marked with * are required.</p>
+          <p>Fields marked with * are required. Clicking Send Message will open your email app.</p>
 
           <form id="contact-form" novalidate>
             <div class="form-group">
@@ -79,6 +87,7 @@
                 id="name"
                 name="name"
                 class="form-control"
+                autocomplete="name"
                 placeholder="e.g., Ananya Sharma"
                 required
               />
@@ -92,6 +101,7 @@
                 id="email"
                 name="email"
                 class="form-control"
+                autocomplete="email"
                 placeholder="e.g., ananya@example.com"
                 required
               />
@@ -134,17 +144,18 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">Hunar Sakhi</div>
-          <p class="footer-note">A voice-first, WhatsApp-based AI assistant prototype helping women artisans create professional product listings. Built for the AICW Fellowship.</p>
+          <p class="footer-note">A voice-first, WhatsApp-based AI assistant prototype helping women artisans create professional product listings.</p>
         </div>
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
+          <li><a href="try.html">Try the Demo</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span id="current-year">2026</span> Hunar Sakhi.</span>
-        <span>AICW Fellowship Prototype</span>
+        <span>AICW Fellowship 2 - Batch SB3</span>
       </div>
     </div>
   </footer>

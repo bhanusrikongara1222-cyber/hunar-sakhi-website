@@ -1,4 +1,4 @@
-// Hunar Sakhi — Shared Navigation & Contact Form Interactivity
+// Hunar Sakhi - Shared Navigation & Contact Form Interactivity
 
 document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
@@ -7,24 +7,38 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function initMobileNav() {
+  const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".nav-toggle");
   const navLinks = document.querySelector(".nav-links");
 
   if (!toggle || !navLinks) return;
 
+  const toggleLabel = toggle.querySelector("span") || toggle;
+
   const setOpen = (isOpen) => {
     navLinks.classList.toggle("open", isOpen);
     toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    toggleLabel.textContent = isOpen ? "Close" : "Menu";
   };
 
-  toggle.addEventListener("click", () => {
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
     const isCurrentlyOpen = navLinks.classList.contains("open");
     setOpen(!isCurrentlyOpen);
   });
 
-  // Close menu when a link is clicked on mobile
+  // Close menu when a link is tapped on mobile
   navLinks.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => setOpen(false));
+  });
+
+  // Close menu when tapping outside the header/panel
+  document.addEventListener("click", (event) => {
+    if (!navLinks.classList.contains("open")) return;
+    if (header && !header.contains(event.target)) {
+      setOpen(false);
+    }
   });
 
   // Close menu with Escape key
@@ -59,6 +73,7 @@ function initContactForm() {
       errorEl.textContent = errorMessage;
     }
     input.classList.toggle("is-invalid", Boolean(errorMessage));
+    input.setAttribute("aria-invalid", errorMessage ? "true" : "false");
   };
 
   const validate = () => {
@@ -112,10 +127,25 @@ function initContactForm() {
     }
 
     const senderName = nameInput.value.trim();
+    const senderEmail = emailInput.value.trim();
     const selectedTopic = topicInput ? topicInput.value : "General Inquiry";
+    const messageBody = messageInput.value.trim();
+
+    const subject = `Hunar Sakhi - ${selectedTopic}`;
+    const body = [
+      `Name: ${senderName}`,
+      `Email: ${senderEmail}`,
+      `Topic: ${selectedTopic}`,
+      "",
+      "Message:",
+      messageBody
+    ].join("\n");
+
+    const mailtoUrl = `mailto:bhanusrikongara1222@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoUrl;
 
     statusEl.classList.add("success");
-    statusEl.textContent = `Thank you, ${senderName}! Your message regarding "${selectedTopic}" has been received. Our Hunar Sakhi team will reply within 1–2 business days.`;
+    statusEl.textContent = "Your email app has opened with your message. Please press send there.";
     form.reset();
   });
 }
