@@ -234,7 +234,7 @@
 
               <div id="demo-loading" class="demo-loading" role="status" aria-live="polite">
                 <span class="demo-spinner" aria-hidden="true"></span>
-                <span id="demo-loading-text">Cleaning your photo</span>
+                <span id="demo-loading-text">Cleaning your photo...</span>
               </div>
             </div>
 
@@ -250,14 +250,120 @@
 
             <div class="demo-result-grid">
               <div class="result-canvas-wrap">
-                <canvas
-                  id="result-canvas"
-                  class="result-canvas"
-                  width="800"
-                  height="880"
-                  aria-label="Enhanced product photo preview on a cream card"
-                ></canvas>
-                <p class="demo-note" style="margin: 0.75rem 0 0;">Prototype enhancement</p>
+                <div class="compare-toolbar" role="group" aria-label="Before and after comparison view">
+                  <button type="button" class="compare-tab is-active" data-view="after" aria-pressed="true">After (Enhanced)</button>
+                  <button type="button" class="compare-tab" data-view="before" aria-pressed="false">Before (Original)</button>
+                  <button type="button" class="compare-tab" data-view="split" aria-pressed="false">Split Compare</button>
+                </div>
+
+                <div class="compare-stage" id="compare-stage">
+                  <canvas
+                    id="result-canvas"
+                    class="result-canvas"
+                    width="1080"
+                    height="1080"
+                    aria-label="Product photo preview"
+                  ></canvas>
+                  <div class="compare-divider" id="compare-divider" aria-hidden="true">
+                    <span class="compare-handle">&#8596;</span>
+                  </div>
+                  <input
+                    type="range"
+                    id="compare-slider"
+                    class="compare-slider-input"
+                    min="0"
+                    max="100"
+                    value="50"
+                    aria-label="Before and after split comparison position"
+                  />
+                  <span class="compare-badge compare-badge-before" id="badge-before">Before</span>
+                  <span class="compare-badge compare-badge-after" id="badge-after">After</span>
+                </div>
+
+                <p class="demo-note studio-drag-hint" id="studio-drag-hint">
+                  Drag image to adjust position. Your original uploaded photo remains unchanged.
+                </p>
+
+                <!-- Photo Enhancement Studio Controls -->
+                <div class="photo-studio-controls" id="photo-studio-controls">
+                  <div class="studio-header-row">
+                    <div class="studio-preset-toggle">
+                      <label class="studio-switch">
+                        <input type="checkbox" id="enhance-enabled" checked />
+                        <span>Professional Studio Enhance</span>
+                      </label>
+                    </div>
+                    <button type="button" id="reset-photo-btn" class="btn btn-secondary btn-sm">
+                      Reset Photo
+                    </button>
+                  </div>
+
+                  <div class="studio-group">
+                    <div class="studio-group-label">Crop &amp; Frame</div>
+                    <div class="studio-pill-row" role="group" aria-label="Crop aspect ratio">
+                      <button type="button" class="studio-pill is-active" data-aspect="1:1" aria-pressed="true">1:1 Square</button>
+                      <button type="button" class="studio-pill" data-aspect="4:5" aria-pressed="false">4:5 Portrait</button>
+                      <button type="button" class="studio-pill" data-aspect="4:3" aria-pressed="false">4:3 Landscape</button>
+                      <button type="button" class="studio-pill" data-aspect="original" aria-pressed="false">Original</button>
+                    </div>
+                  </div>
+
+                  <div class="studio-sliders-grid">
+                    <label class="studio-slider-field">
+                      <span>Zoom <strong id="val-zoom">100%</strong></span>
+                      <input type="range" id="ctrl-zoom" min="100" max="250" value="100" />
+                    </label>
+                    <label class="studio-slider-field">
+                      <span>Position X <strong id="val-pan-x">0%</strong></span>
+                      <input type="range" id="ctrl-pan-x" min="-100" max="100" value="0" />
+                    </label>
+                    <label class="studio-slider-field">
+                      <span>Position Y <strong id="val-pan-y">0%</strong></span>
+                      <input type="range" id="ctrl-pan-y" min="-100" max="100" value="0" />
+                    </label>
+                    <label class="studio-slider-field">
+                      <span>Brightness <strong id="val-brightness">+8</strong></span>
+                      <input type="range" id="ctrl-brightness" min="-40" max="40" value="8" />
+                    </label>
+                    <label class="studio-slider-field">
+                      <span>Contrast <strong id="val-contrast">+12</strong></span>
+                      <input type="range" id="ctrl-contrast" min="-30" max="40" value="12" />
+                    </label>
+                    <label class="studio-slider-field">
+                      <span>Sharpness <strong id="val-sharpness">35%</strong></span>
+                      <input type="range" id="ctrl-sharpness" min="0" max="100" value="35" />
+                    </label>
+                    <label class="studio-slider-field studio-slider-wide">
+                      <span>Studio Lighting (Shadow Lift) <strong id="val-lighting">30%</strong></span>
+                      <input type="range" id="ctrl-lighting" min="0" max="100" value="30" />
+                    </label>
+                  </div>
+
+                  <div class="studio-group">
+                    <div class="studio-group-label">Studio Background</div>
+                    <div class="studio-pill-row" role="group" aria-label="Background style">
+                      <button type="button" class="studio-pill" data-bg="white" aria-pressed="false">Clean White</button>
+                      <button type="button" class="studio-pill is-active" data-bg="beige" aria-pressed="true">Soft Beige</button>
+                      <button type="button" class="studio-pill" data-bg="none" aria-pressed="false">Full Bleed</button>
+                    </div>
+                  </div>
+
+                  <div class="studio-group studio-bg-removal-box">
+                    <label class="studio-switch">
+                      <input type="checkbox" id="ctrl-bg-remove" checked />
+                      <span>Remove Background (On-Device AI)</span>
+                    </label>
+                    <div id="bg-tolerance-wrap" class="bg-tolerance-wrap" hidden>
+                      <label class="studio-slider-field">
+                        <span>Background Tolerance <strong id="val-bg-tol">28</strong></span>
+                        <input type="range" id="ctrl-bg-tol" min="8" max="70" value="28" />
+                      </label>
+                    </div>
+                    <p class="studio-api-note">
+                      Removes the background directly in your browser using on-device AI. Your photo never leaves your device.
+                    </p>
+                  </div>
+                </div>
               </div>
 
               <div>
